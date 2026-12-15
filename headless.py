@@ -79,7 +79,16 @@ def blender():
             obj.location = starts[n] + Vector(pose[n])
             obj.keyframe_insert(data_path="location", frame=frame)
     for obj in assembly.values():
-        for curve in obj.animation_data.action.fcurves:
+        animation = obj.animation_data
+        if bpy.app.version >= (5, 0, 0):
+            from bpy_extras.anim_utils import action_get_channelbag_for_slot
+
+            bag = action_get_channelbag_for_slot(animation.action, animation.action_slot)
+            curves = bag.fcurves
+        else:
+            curves = animation.action.fcurves
+        assert len(curves) == 3
+        for curve in curves:
             for key in curve.keyframe_points:
                 key.interpolation = 'LINEAR'
     for frame in range(33):
