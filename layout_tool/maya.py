@@ -208,11 +208,13 @@ def create_ui() -> None:
     gap = c.floatFieldGrp(label="Minimum gap", value1=1)
     limit = c.intFieldGrp(label="Limit (0 = all)", value1=0)
     pair = c.checkBox(label="Pair overlapping HP / LP roots", value=False)
+    frames = c.intFieldGrp(label="Frames per step", value1=8)
     output = c.scrollField(editable=False, height=140, wordWrap=False)
     pending: Preview | None = None
 
     def refresh() -> None:
         mode = c.optionMenu(menu, q=True, value=True)
+        c.control(frames, edit=True, manage=mode == "Disassemble")
         c.control(bake, edit=True, manage=mode == "Disassemble")
         c.control(limit, edit=True, manage=mode != "Disassemble")
         for control, modes in (
@@ -249,10 +251,16 @@ def create_ui() -> None:
                 ):
                     raise ValueError("Preview the current selection and settings first")
                 if commit == "bake":
-                    start = int(c.currentTime(q=True))
-                    apply(pending, bake_start=start)
+                    current = c.currentTime(q=True)
+                    if not float(current).is_integer():
+                        raise ValueError("Move to a whole frame before baking")
+                    start = int(current)
+                    duration = c.intFieldGrp(frames, q=True, value1=True)
+                    if not 1 <= duration <= 120:
+                        raise ValueError("Choose 1 to 120 frames per step")
+                    apply(pending, bake_start=start, step_frames=duration)
                     message = "Round trip keyed through frame %d" % (
-                        start + 16 * len(pending["steps"])
+                        start + 2 * duration * len(pending["steps"])
                     )
                 else:
                     apply(pending)
@@ -288,9 +296,7 @@ def create_ui() -> None:
 
     c.button(label="Preview targets", command=lambda *_: run(False))
     c.button(label="Apply preview", command=lambda *_: run(True))
-    bake = c.button(
-        label="Bake out and back (8 frames per step)", command=lambda *_: run("bake")
-    )
+    bake = c.button(label="Bake out and back", command=lambda *_: run("bake"))
     refresh()
     c.showWindow(window)
 
