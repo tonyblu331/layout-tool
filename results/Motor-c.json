@@ -1,0 +1,644 @@
+{
+  "solids": 17,
+  "faces": 223,
+  "triangles": 23684,
+  "mates": [
+    {
+      "shaft": "0",
+      "bore": "14",
+      "pivot": [
+        0.0,
+        0.0,
+        24.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 14.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "8",
+      "bore": "1",
+      "pivot": [
+        -159.5,
+        0.0,
+        -32.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "engagement": 50.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "1",
+      "bore": "13",
+      "pivot": [
+        -60.5,
+        0.0,
+        -32.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "engagement": 4.5,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "8",
+      "bore": "2",
+      "pivot": [
+        -100.0,
+        0.01,
+        -62.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 1.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "12",
+      "bore": "2",
+      "pivot": [
+        21.0,
+        0.0,
+        -38.001
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 22.500000000000004,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "16",
+      "bore": "3",
+      "pivot": [
+        0.0,
+        0.0,
+        64.9
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 20.00000000000001,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "5",
+      "bore": "13",
+      "pivot": [
+        41.0,
+        0.0,
+        19.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "engagement": 9.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "5",
+      "bore": "14",
+      "pivot": [
+        41.0,
+        0.0,
+        21.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "engagement": 3.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "6",
+      "bore": "14",
+      "pivot": [
+        0.0,
+        0.0,
+        59.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 15.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "16",
+      "bore": "6",
+      "pivot": [
+        0.0,
+        0.0,
+        57.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 10.799999999999997,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "9",
+      "bore": "14",
+      "pivot": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 15.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "16",
+      "bore": "9",
+      "pivot": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 15.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "16",
+      "bore": "10",
+      "pivot": [
+        0.0,
+        0.0,
+        23.9
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 1.9,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "11",
+      "bore": "12",
+      "pivot": [
+        21.0,
+        0.0,
+        -39.95
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 23.049999999999997,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "11",
+      "bore": "15",
+      "pivot": [
+        21.0,
+        0.0,
+        -39.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 1.0,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "11",
+      "bore": "16",
+      "pivot": [
+        21.0,
+        0.0,
+        -15.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 13.9,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    },
+    {
+      "shaft": "14",
+      "bore": "13",
+      "pivot": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "engagement": 9.400000000000006,
+      "radial_gap": 0.0,
+      "axis_error": 0.0
+    }
+  ],
+  "pairs": {
+    "box0_mesh0_cad0": 93,
+    "box1_mesh1_cad1": 26,
+    "box1_mesh0_cad0": 17
+  },
+  "discrepancies": [],
+  "motion": [
+    {
+      "pair": [
+        "0",
+        "14"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "0",
+        "14"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "8",
+        "1"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "8",
+        "1"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "1",
+        "13"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "1",
+        "13"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "8",
+        "2"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "8",
+        "2"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "12",
+        "2"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "12",
+        "2"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "3"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "3"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "5",
+        "13"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "5",
+        "13"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "5",
+        "14"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "5",
+        "14"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "6",
+        "14"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "6",
+        "14"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "6"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "6"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "9",
+        "14"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "9",
+        "14"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "9"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "9"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "10"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "16",
+        "10"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "11",
+        "12"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "11",
+        "12"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "11",
+        "15"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "11",
+        "15"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "11",
+        "16"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "11",
+        "16"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "14",
+        "13"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "14",
+        "13"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layout-tool"
+version = "0.1.0"
+description = "Plan 3D layouts, rigid groups and animation controls from Python or JSON."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+layout-tool = "layout_tool.cli:main"
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11", "ruff>=0.9","jsonschema>=4.18"]
+cad = ["cadquery==2.7.0","vtk==9.3.1"]
+
+[tool.setuptools]
+packages = ["layout_tool"]
+py-modules = ["explodeLayout","cad_motion"]
+
+[tool.setuptools.package-data]
+layout_tool = ["py.typed","request.schema.json"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["layout_tool"]
+[[tool.mypy.overrides]]
+module = ["maya.*","bpy","mathutils"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/*.py" = ["E402"]
+"headless.py" = ["E402"]

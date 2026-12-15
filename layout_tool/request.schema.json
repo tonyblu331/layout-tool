@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Layout Tool request v1",
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "id",
+          "bounds"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "grid",
+            "radial",
+            "stack",
+            "spherical",
+            "disassemble"
+          ]
+        },
+        "gap": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "layers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "auto_pair": {
+          "type": "boolean"
+        },
+        "axis": {
+          "enum": [
+            "X",
+            "Y",
+            "Z",
+            "-X",
+            "-Y",
+            "-Z"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/vec3"
+        },
+        "spacing": {
+          "$ref": "#/$defs/vec3"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          },
+          "minItems": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "control": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pivot": {
+              "$ref": "#/$defs/vec3"
+            },
+            "kind": {
+              "const": "fixed"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "members",
+            "pivot"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pivot": {
+              "$ref": "#/$defs/vec3"
+            },
+            "kind": {
+              "enum": [
+                "slide",
+                "hinge"
+              ]
+            },
+            "axis": {
+              "$ref": "#/$defs/vec3"
+            },
+            "limits": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "members",
+            "pivot",
+            "axis",
+            "limits"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "op": {
+          "const": "inspect"
+        },
+        "parts": {
+          "$ref": "#/$defs/parts"
+        }
+      },
+      "required": [
+        "version",
+        "op",
+        "parts"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "op": {
+          "const": "plan"
+        },
+        "parts": {
+          "$ref": "#/$defs/parts"
+        },
+        "options": {
+          "$ref": "#/$defs/options"
+        }
+      },
+      "required": [
+        "version",
+        "op",
+        "parts"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "op": {
+          "const": "sample"
+        },
+        "parts": {
+          "$ref": "#/$defs/parts"
+        },
+        "options": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/options"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "disassemble"
+                }
+              }
+            }
+          ]
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "version",
+        "op",
+        "parts",
+        "progress"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "op": {
+          "const": "rig"
+        },
+        "parts": {
+          "$ref": "#/$defs/parts"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          },
+          "minItems": 1
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "op",
+        "parts",
+        "controls"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

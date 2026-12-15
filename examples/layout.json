@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "op": "plan",
+  "parts": [
+    {"id":"body", "bounds":[-1,-1,-1,1,1,1]},
+    {"id":"cover_HP", "bounds":[-1,-1,1,1,1,1.2]},
+    {"id":"cover_LP", "bounds":[-1,-1,1,1,1,1.2]}
+  ],
+  "options": {"mode":"stack", "axis":"Z", "gap":0.5, "auto_pair":true}
+}

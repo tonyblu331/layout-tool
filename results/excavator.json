@@ -1,0 +1,255 @@
+{
+  "solids": 13,
+  "faces": 288,
+  "triangles": 21164,
+  "mates": [
+    {
+      "shaft": "BasePin",
+      "bore": "Base",
+      "pivot": [
+        -206.517028808594,
+        99.4156991577149,
+        364.268005371094
+      ],
+      "axis": [
+        6.599929167673277e-16,
+        -3.057747039116109e-18,
+        -1.0
+      ],
+      "engagement": 14.000000000000014,
+      "radial_gap": 0.0,
+      "axis_error": 1.3172024214002573e-13
+    },
+    {
+      "shaft": "BoomCylinderInner",
+      "bore": "BoomCylinderOuter",
+      "pivot": [
+        -206.75163535163142,
+        48.77754804523555,
+        490.6481825376618
+      ],
+      "axis": [
+        0.001700350469962447,
+        0.36700853662104777,
+        -0.9302160194576078
+      ],
+      "engagement": 136.6844021650291,
+      "radial_gap": -8.881784197001252e-16,
+      "axis_error": 6.530472730632148e-13
+    },
+    {
+      "shaft": "BucketCylinderInner",
+      "bore": "BucketCylinderOuter",
+      "pivot": [
+        -208.05206971803028,
+        -231.9119463942834,
+        851.8870164245657
+      ],
+      "axis": [
+        0.004304351424902883,
+        0.9290635933373054,
+        -0.3698950014449847
+      ],
+      "engagement": 79.08155974369888,
+      "radial_gap": -8.881784197001252e-16,
+      "axis_error": 4.922435051403485e-13
+    },
+    {
+      "shaft": "StickCylinderInner",
+      "bore": "StickCylinderOuter",
+      "pivot": [
+        -207.24422538419475,
+        -57.54450155501871,
+        599.8113241907218
+      ],
+      "axis": [
+        0.001017009688308394,
+        0.2195142966280268,
+        -0.9756087531727033
+      ],
+      "engagement": 113.83761091755926,
+      "radial_gap": 8.881784197001252e-16,
+      "axis_error": 5.288515747727812e-13
+    }
+  ],
+  "pairs": {
+    "box1_mesh1_cad1": 14,
+    "box0_mesh0_cad0": 58,
+    "box1_mesh0_cad0": 6
+  },
+  "discrepancies": [],
+  "motion": [
+    {
+      "pair": [
+        "BasePin",
+        "Base"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "BasePin",
+        "Base"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "BoomCylinderInner",
+        "BoomCylinderOuter"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "BoomCylinderInner",
+        "BoomCylinderOuter"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "BucketCylinderInner",
+        "BucketCylinderOuter"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "BucketCylinderInner",
+        "BucketCylinderOuter"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "StickCylinderInner",
+        "StickCylinderOuter"
+      ],
+      "sign": 1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    },
+    {
+      "pair": [
+        "StickCylinderInner",
+        "StickCylinderOuter"
+      ],
+      "sign": -1,
+      "status": "contact",
+      "time": 0.5,
+      "probes": 1
+    }
+  ],
+  "tilt": {
+    "checks": {
+      "Base": {
+        "status": "contact",
+        "time": 0.5,
+        "probes": 1
+      },
+      "Boom": {
+        "status": "clear",
+        "probes": 1
+      },
+      "BoomCylinderInner": {
+        "status": "clear",
+        "probes": 1
+      },
+      "BoomCylinderOuter": {
+        "status": "contact",
+        "time": 0.5,
+        "probes": 1
+      },
+      "Bucket": {
+        "status": "clear",
+        "probes": 1
+      },
+      "BucketCylinderInner": {
+        "status": "clear",
+        "probes": 1
+      },
+      "BucketCylinderOuter": {
+        "status": "clear",
+        "probes": 1
+      },
+      "BucketLink1": {
+        "status": "clear",
+        "probes": 1
+      },
+      "BucketLink2": {
+        "status": "clear",
+        "probes": 1
+      },
+      "Stick": {
+        "status": "clear",
+        "probes": 1
+      },
+      "StickCylinderInner": {
+        "status": "clear",
+        "probes": 1
+      },
+      "StickCylinderOuter": {
+        "status": "clear",
+        "probes": 1
+      }
+    },
+    "clear": false,
+    "transform": null
+  },
+  "pin_exits": [
+    {
+      "status": "no_volume_overlap",
+      "blockers": {},
+      "pivot": [
+        -206.517028808594,
+        99.4156991577149,
+        364.268005371094
+      ],
+      "axis": [
+        6.599929167673277e-16,
+        -3.057747039116109e-18,
+        -1.0
+      ],
+      "travel": 101.03007889770313,
+      "shaft": "BasePin",
+      "volume_tol": 1e-07
+    },
+    {
+      "status": "no_volume_overlap",
+      "blockers": {},
+      "pivot": [
+        -206.517028808594,
+        99.4156991577149,
+        364.268005371094
+      ],
+      "axis": [
+        -6.599929167673277e-16,
+        3.057747039116109e-18,
+        1.0
+      ],
+      "travel": 568.0695521430606,
+      "shaft": "BasePin",
+      "volume_tol": 1e-07
+    }
+  ]
+}

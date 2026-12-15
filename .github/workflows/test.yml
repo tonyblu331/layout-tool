@@ -1,0 +1,33 @@
+name: Layout tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[dev]"
+      - run: python -m mypy
+      - run: ruff check layout_tool examples test_agent.py explodeLayout.py
+      - run: layout-tool examples/lamp.json
+      - run: python -m unittest -v
+  geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends blender
+      - run: blender -b --factory-startup --python-exit-code 1 -P headless.py
+      - run: blender -b --factory-startup --python-exit-code 1 -P examples/blender_lamp.py -- --test-slide
+  cad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cadquery==2.7.0 vtk==9.3.1
+      - run: python -c "import cad_motion" && python -m unittest test_cad -v
