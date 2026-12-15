@@ -115,6 +115,29 @@ class Host(unittest.TestCase):
         self.c.move.assert_not_called()
 
 
+    def test_maya_shelf_timing(self):
+        from explodeLayout import create_ui
+        c = self.c
+        c.optionMenu.side_effect = lambda *a, **kw: "Disassemble"
+        c.intFieldGrp.side_effect = lambda *a, **kw: kw.get("label") or (
+            duration if a[0] == "Frames per step" else 0)
+        c.checkBox.return_value = False
+        c.floatFieldGrp.return_value = 0.5
+        c.ls.side_effect = lambda node=None, **kw: self.nodes if node is None else [node]
+        self.boxes["|b"] = [2,0,0,4,2,2]
+        create_ui()
+        buttons = {b.kwargs["label"]: b.kwargs["command"] for b in c.button.call_args_list}
+        with patch("layout_tool.maya.apply") as write:
+            for start, duration in [(1.5, 8), (1, 0), (1, 121), (10, 5)]:
+                c.currentTime.return_value = start
+                buttons["Preview targets"]()
+                buttons["Bake out and back"]()
+                if start != 10:
+                    write.assert_not_called()
+            write.assert_called_once()
+            self.assertEqual(write.call_args.kwargs, dict(bake_start=10, step_frames=5))
+            self.assertEqual(c.scrollField.call_args.kwargs["text"], "Round trip keyed through frame 20")
+
     def test_bake(self):
         self.boxes["|b"] = [2,0,0,4,2,2]
         self.c.getAttr.side_effect = lambda plug, **kw: (self.c.xform.return_value if plug.endswith("Matrix") else True if kw else 0.0)

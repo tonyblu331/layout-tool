@@ -58,7 +58,7 @@ The UI uses existing transform roots. Explicit groups are available through Pyth
 
 Choose Disassemble, include every obstacle, and check the fixed core and proposed steps in preview.
 Apply preview places the final pose. Bake instead writes a linear round trip from the current integer
-frame, eight frames per step in each direction. Use static, unrigged world roots with identity offset
+frame, using **Frames per step** (1–120, default 8) in each direction. The end frame is the start plus twice the step count times the duration. Use static, unrigged world roots with identity offset
 parent matrices for baking. Keep geometry and all non-translation channels constant during playback.
 
 ```python
