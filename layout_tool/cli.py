@@ -8,6 +8,8 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any, Sequence
 
+from .checks import audit_skin, reach
+from .clip import clip
 from .core import _number, plan, recognize, sample, validated_parts
 from .rig import rig
 
@@ -41,9 +43,38 @@ def execute(request: dict[str, Any]) -> dict[str, Any]:
     ):
         raise ValueError("Expected request version 1")
     op = request.get("op")
+    if op == "reach":
+        _fields(request, {"version", "op", "root", "target", "pole", "lengths"}, set())
+        chain = reach(
+            request["root"], request["target"], request["pole"], request["lengths"]
+        )
+        return dict(
+            version=1,
+            op=op,
+            result=chain,
+            status="review" if chain["warnings"] else "ok",
+        )
+    if op == "skin":
+        _fields(
+            request,
+            {"version", "op", "joints", "weights"},
+            {"max_influences", "tolerance"},
+        )
+        audit = audit_skin(
+            request["joints"],
+            request["weights"],
+            request.get("max_influences", 4),
+            request.get("tolerance", 1e-4),
+        )
+        return dict(
+            version=1, op=op, result=audit, status="review" if audit["failed"] else "ok"
+        )
     required = {"version", "op", "parts"}
     optional: set[str] = set()
-    if op == "rig":
+    if op == "clip":
+        required.update({"controls", "keys"})
+        optional.add("easing")
+    elif op == "rig":
         required.add("controls")
         optional.add("values")
     elif op in ("plan", "sample"):
@@ -51,7 +82,7 @@ def execute(request: dict[str, Any]) -> dict[str, Any]:
         if op == "sample":
             required.add("progress")
     elif op != "inspect":
-        raise ValueError("Expected inspect, plan, sample or rig")
+        raise ValueError("Expected inspect, plan, sample, rig, clip, reach or skin")
     _fields(request, required, optional)
     if not isinstance(request["parts"], list):
         raise ValueError("Expected ordered parts")
@@ -66,6 +97,10 @@ def execute(request: dict[str, Any]) -> dict[str, Any]:
     response: dict[str, Any] = {"version": 1, "status": "ok", "op": op}
     if op == "inspect":
         response["result"] = {"ids": list(boxes), "suggested_pairs": recognize(boxes)}
+    elif op == "clip":
+        response["result"] = clip(
+            boxes, request["controls"], request["keys"], request.get("easing", "smooth")
+        )
     elif op == "rig":
         if "values" in request and not isinstance(request["values"], dict):
             raise ValueError("Expected a control value map")

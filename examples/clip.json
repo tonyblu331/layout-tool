@@ -1,0 +1,21 @@
+{
+  "version":1, "op":"clip",
+  "parts":[
+    {"id":"case","bounds":[-1,-1,0,1,1,0.5]},
+    {"id":"screen","bounds":[-1,-1,0.5,1,1,0.6]},
+    {"id":"logo","bounds":[-0.5,0,0.6,0.5,0.5,0.61]},
+    {"id":"keys","bounds":[-0.9,-1,0.1,0.9,-0.5,0.3]}
+  ],
+  "controls":[
+    {"id":"root","kind":"fixed","pivot":[0,0,0],"members":["case"]},
+    {"id":"lid","kind":"hinge","axis":[-1,0,0],"pivot":[0,1,0.5],"limits":[0,115],"members":["screen","logo"],"parent":"root"},
+    {"id":"tray","kind":"slide","axis":[0,-1,0],"pivot":[0,0,0],"limits":[0,0.6],"members":["keys"],"parent":"root"}
+  ],
+  "keys":[
+    {"frame":1,"values":{}},
+    {"frame":10,"values":{"lid":105}},
+    {"frame":18,"values":{"lid":105,"tray":0.5}},
+    {"frame":26,"values":{"lid":105}},
+    {"frame":35,"values":{}}
+  ]
+}

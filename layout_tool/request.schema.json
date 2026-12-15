@@ -122,7 +122,7 @@
                 "type": "string",
                 "pattern": "\\S"
               },
-              "minItems": 1,
+              "minItems": 0,
               "uniqueItems": true
             },
             "parent": {
@@ -164,7 +164,7 @@
                 "type": "string",
                 "pattern": "\\S"
               },
-              "minItems": 1,
+              "minItems": 0,
               "uniqueItems": true
             },
             "parent": {
@@ -327,6 +327,148 @@
         "op",
         "parts",
         "controls"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "op": {
+          "const": "clip"
+        },
+        "parts": {
+          "$ref": "#/$defs/parts"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          },
+          "minItems": 1
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 240,
+          "items": {
+            "type": "object",
+            "properties": {
+              "frame": {
+                "type": "integer"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "frame",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "smooth"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "op",
+        "parts",
+        "controls",
+        "keys"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "op": {
+          "const": "reach"
+        },
+        "root": {
+          "$ref": "#/$defs/vec3"
+        },
+        "target": {
+          "$ref": "#/$defs/vec3"
+        },
+        "pole": {
+          "$ref": "#/$defs/vec3"
+        },
+        "lengths": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "version",
+        "op",
+        "root",
+        "target",
+        "pole",
+        "lengths"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "op": {
+          "const": "skin"
+        },
+        "joints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "max_influences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        }
+      },
+      "required": [
+        "version",
+        "op",
+        "joints",
+        "weights"
       ],
       "additionalProperties": false
     }

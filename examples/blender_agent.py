@@ -8,7 +8,7 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from layout_tool.blender import build_preview
+from layout_tool.blender import build_clip, build_preview
 from layout_tool.cli import _reject, _unique, execute
 
 
@@ -63,15 +63,21 @@ def main(args):
         or req["parts"] != evidence["request"]["parts"]
     ):
         raise ValueError("Stale evidence. Capture the selection again")
-    if req["op"] != "rig":
-        raise ValueError("Expected a rig request")
+    if req["op"] not in ("rig", "clip"):
+        raise ValueError("Expected a rig or clip request")
     response = execute(req)
     if response["status"] != "ok":
         raise ValueError("Resolve unassigned parts before preview")
     out = Path(args[2]).absolute()
     if out.suffix != ".blend" or out.exists() or out.is_symlink():
         raise ValueError("Choose a new .blend output file")
-    _, _, copies = build_preview(response["result"], objects)
+    if req["op"] == "clip":
+        _, _, copies, peak = build_clip(response["result"], objects)
+        print(
+            "PASS", len(response["result"]["frames"]), "frames, max matrix error", peak
+        )
+    else:
+        _, _, copies = build_preview(response["result"], objects)
     for obj in objects.values():
         obj.hide_set(True)
         obj.hide_render = True

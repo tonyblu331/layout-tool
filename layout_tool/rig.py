@@ -103,7 +103,7 @@ def rig(
         if kind not in ("fixed", "hinge", "slide"):
             raise ValueError(f"Unknown control kind for {name}")
         members = spec["members"]
-        if not isinstance(members, (list, tuple)) or not members:
+        if not isinstance(members, (list, tuple)):
             raise ValueError(f"Expected members for {name}")
         for part in members:
             if not isinstance(part, str) or part not in boxes or part in used:
@@ -138,6 +138,9 @@ def rig(
             value=value,
             world_delta=_motion(kind, pivot, axis, value),
         )
+    for key, node in nodes.items():
+        if not node["members"] and key not in children:
+            raise ValueError(f"Empty control {key} needs a child")
     if set(values) - nodes.keys():
         raise ValueError("Unknown control value")
     if set(children) - nodes.keys() - {None}:

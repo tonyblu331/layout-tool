@@ -6,6 +6,10 @@ A desk lamp has six meshes. Move the arm and its stripe together. Parent the sha
 
 ![Blender desk lamp test with live control angles and 294 transform checks](docs/lamp.gif)
 
+## Use with an agent
+
+Install the optional server with `python -m pip install ".[mcp]"`. Run `python examples/mcp_demo.py` to see a missing assignment caught and repaired over stdio. Use the [MCP setup and measurements](docs/mcp.md) or the [rigging skill](skills/layout-tool/SKILL.md).
+
 ## Try it
 
 From a checkout, run the examples without installing anything.
@@ -38,10 +42,13 @@ assert result["moves"][1]["delta"] == result["moves"][2]["delta"] == [0, 0, 0.5]
 | `plan` | Parts, layout options and optional groups | World translations, skipped counts and any blockers |
 | `sample` | Parts, disassembly options and progress from 0 to 1 | Absolute offsets from the original pose |
 | `rig` | Parts, named controls and optional values | Parent-first controls, world delta matrices and unassigned parts |
+| `clip` | Controls and keyed poses | Sampled matrices and a return-to-rest check |
+| `reach` | Root, target, pole and two lengths | Two-link solution and singularity warnings |
+| `skin` | Joint IDs and sparse weights | Issue counts and example vertices |
 
 Grid, radial, spherical and stack layouts use group bounds. Disassembly tests straight paths against the supplied boxes. A group shares motion. A control adds a pivot and a relationship to its parent. The same group can serve both workflows.
 
-**Scope.** Start with separate meshes and known movement intent. A single image cannot supply trustworthy geometry, pivots or motion limits. The rig planner handles rigid transforms only. Skinning, inverse kinematics, collision checks during posing and mechanical inference are outside its scope.
+**Scope.** Start with separate meshes and known movement intent. A single image cannot supply trustworthy geometry, pivots or motion limits. The rig planner handles rigid transforms only. The separate reach and weight diagnostics do not build a skeleton, bind skin, infer mechanisms or verify collisions during posing.
 
 ## Work with a host
 

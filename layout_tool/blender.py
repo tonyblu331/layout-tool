@@ -6,6 +6,7 @@ import math
 from collections.abc import Mapping
 from typing import Any
 
+from .clip import Clip
 from .rig import Rig
 
 
@@ -97,4 +98,70 @@ def build_preview(
         for item in reversed(created):
             bpy.data.objects.remove(item, do_unlink=True)
         bpy.data.collections.remove(collection)
+        raise
+
+
+def build_clip(
+    proposal: "Clip", objects: Mapping[str, Any], tolerance: float = 1e-5
+) -> tuple[Any, dict[str, Any], dict[str, Any], float]:
+    """Key a fresh preview collection and compare each evaluated pose to the bind matrices."""
+    import bpy
+    from mathutils import Matrix
+
+    scene = bpy.context.scene
+    if not math.isfinite(tolerance) or tolerance <= 0:
+        raise ValueError("Use a positive finite tolerance")
+    frames = proposal["frames"]
+    first, last = frames[0]["frame"], frames[-1]["frame"]
+    if first < 0 or last > 1048574:
+        raise ValueError("Use Blender preview frames from 0 through 1048574")
+    bpy.context.view_layer.update()
+    bind = {k: v.matrix_world.copy() for k, v in objects.items()}
+    original = (scene.frame_start, scene.frame_end, scene.frame_current)
+    collection, controls, copies = build_preview(proposal["bind"], objects)
+    try:
+        scene.frame_end = max(last, scene.frame_start)
+        scene.frame_start = first
+        scene.frame_end = last
+        lookup = {n["id"]: n for n in proposal["bind"]["nodes"]}
+        for row in frames:
+            for key, value in row["values"].items():
+                obj = controls[key]
+                attr = (
+                    "rotation_euler" if lookup[key]["kind"] == "hinge" else "location"
+                )
+                getattr(obj, attr).z = (
+                    math.radians(value) if attr == "rotation_euler" else value
+                )
+                if not obj.keyframe_insert(data_path=attr, index=2, frame=row["frame"]):
+                    raise RuntimeError(f"Key insertion failed for {key}")
+        peak = 0.0
+        for row in frames:
+            scene.frame_set(row["frame"])
+            for key, delta in row["deltas"].items():
+                for name in lookup[key]["members"]:
+                    expected = Matrix(delta) @ bind[name]
+                    actual = copies[name].matrix_world
+                    error = max(
+                        abs(a - b)
+                        for r, s in zip(expected, actual)
+                        for a, b in zip(r, s)
+                    )
+                    if (
+                        not math.isfinite(error)
+                        or error > tolerance
+                        or objects[name].matrix_world != bind[name]
+                    ):
+                        raise RuntimeError(
+                            f"Check {name} at frame {row['frame']}: error {error} or animated source"
+                        )
+                    peak = max(error, peak)
+        scene.frame_set(first)
+        return collection, controls, copies, peak
+    except Exception:
+        for item in list(collection.objects):
+            bpy.data.objects.remove(item, do_unlink=True)
+        bpy.data.collections.remove(collection)
+        scene.frame_start, scene.frame_end = original[:2]
+        scene.frame_set(original[2])
         raise
