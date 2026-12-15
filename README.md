@@ -1,16 +1,38 @@
 # Layout Tool
 
-Arrange 3D parts, keep rigid groups together and preview simple animation controls. Run it from Python, a terminal or an agent. The core uses the Python 3.10+ standard library.
+Plan 3D layouts and test rigid animation rigs from Python, a terminal or an AI agent.
 
-A desk lamp has six meshes. Move the arm and its stripe together. Parent the shade to the arm, then counter-rotate it to keep the light level. [The example](examples/lamp.json) describes those three groups and two hinges in JSON. [The Blender test](examples/blender_lamp.py) compares every mesh against the calculated pose for 49 frames.
+**The tray opens. The keyboard stays behind.** In this test we deliberately left one mesh out of the rig. Layout Tool named the missing mesh. Adding it to the tray control fixed the motion.
 
-![Blender desk lamp test with live control angles and 294 transform checks](docs/lamp.gif)
+[![The synthesizer unfolds and the keyboard follows the tray. Play the demo.](demos/stills/open.gif)](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/phone.mp4)
 
-## Use with an agent
+[Watch on mobile](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/phone.mp4) · [Full reel](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/layout-tool.mp4) · [Scenes and stills](demos/) · [MCP setup](docs/mcp.md) · [SKILL.md](skills/layout-tool/SKILL.md)
 
-Install the optional server with `python -m pip install ".[mcp]"`. Run `python examples/mcp_demo.py` to see a missing assignment caught and repaired over stdio. Use the [MCP setup and measurements](docs/mcp.md) or the [rigging skill](skills/layout-tool/SKILL.md).
+## What the agent gets
 
-## Try it
+You or the agent specify which parts move together, where they pivot and how far they can travel. Layout Tool checks the guide, calculates the poses and reports what needs attention. A separate Blender adapter can build an editable copy and compare the result against every sampled pose.
+
+| During a revision | Sending the full rig | Reusing a validated rig |
+| --- | --- | --- |
+| Request | Repeat bounds and control definitions | Send a rig ID and new keys |
+| Response | Read every transform | Check the motion range and return to rest |
+| Input tokens | 623 | 161 |
+| Result tokens | 19,866 | 71 |
+
+Measured on the [76-frame synthesizer](examples/synth.json) with o200k_base. Counts cover compact JSON for a single follow-up call. The first guide, tool definitions and conversation are additional. [Reproduce the measurement](docs/mcp.md#reproduce-the-context-measurement).
+
+## Try the agent workflow
+
+From this checkout with Python 3.10 or later, run the following commands.
+
+```sh
+python -m pip install ".[mcp]"
+python examples/mcp_demo.py examples/synth.json
+```
+
+The demo starts a local MCP server, checks an incomplete guide, restores the omitted member and requests the clip twice. To start the server from your client, use `layout-tool-mcp`. The [setup guide](docs/mcp.md) includes Cursor and OpenCode configurations.
+
+## Use Python without a host
 
 From a checkout, run the examples without installing anything.
 
