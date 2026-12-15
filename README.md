@@ -4,6 +4,8 @@ Arrange 3D parts, keep rigid groups together and preview simple animation contro
 
 A desk lamp has six meshes. Move the arm and its stripe together. Parent the shade to the arm, then counter-rotate it to keep the light level. [The example](examples/lamp.json) describes those three groups and two hinges in JSON. [The Blender test](examples/blender_lamp.py) compares every mesh against the calculated pose for 49 frames.
 
+![Blender desk lamp test with live control angles and 294 transform checks](docs/lamp.gif)
+
 ## Try it
 
 From a checkout, run the examples without installing anything.
