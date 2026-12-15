@@ -40,7 +40,9 @@ async def run(path: Path) -> None:
         good = await call("rig", spec)
         assert good["status"] == "ok"
         handle = {"rig_id": good["rig_id"]}
+        explicit = await call("clip", {**spec, **keys})
         short = await call("clip", {**handle, **keys})
+        assert explicit == short
         full = await call("clip", {**handle, **keys, "detail": "full"})
         assert short["rig_id"] == full["rig_id"]
         assert short["result"]["frames"] == len(full["result"]["frames"])
@@ -59,6 +61,7 @@ async def run(path: Path) -> None:
             )
 
         print("o200k_base, compact JSON. Excludes protocol, tools and prompt.")
+        print("Guide input and result", count(spec), count(good))
         print("Clip result tokens, full / summary", count(full), count(short))
         print(
             "Clip input tokens, explicit / cached",

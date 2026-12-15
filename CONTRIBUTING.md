@@ -3,8 +3,9 @@
 Fork the repository and use a topic branch. Keep host SDK imports inside adapters. Add a failing fixture for geometry changes, and include both successful and rejected requests for protocol changes. Keep the JSON Schema and examples in sync.
 
 ```sh
-python -m pip install -e ".[dev,mcp]"
+python -m pip install -e ".[dev,mcp,code]"
 python -m unittest -v
+python examples/code_demo.py
 python -m mypy
 ruff check layout_tool examples test_agent.py test_motion.py explodeLayout.py
 ruff format --check layout_tool examples test_agent.py test_motion.py explodeLayout.py

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "layout-tool"
-version = "0.2.0"
+version = "0.3.0"
 description = "Plan 3D layouts, rigid groups and animation controls from Python or JSON."
 requires-python = ">=3.10"
 readme = "README.md"
@@ -12,10 +12,12 @@ license = "MIT"
 dependencies = []
 
 [project.scripts]
+layout-tool-code = "layout_tool.code_mode:main"
 layout-tool-mcp = "layout_tool.mcp_server:main"
 layout-tool = "layout_tool.cli:main"
 
 [project.optional-dependencies]
+code = ["jsonschema>=4.18","mcp>=1.29,<2","pydantic-monty>=1.7,<1.8; python_version >= '3.11'"]
 mcp = ["mcp>=1.29,<2"]
 dev = ["mypy>=1.11", "ruff>=0.9","jsonschema>=4.18"]
 cad = ["cadquery==2.7.0","vtk==9.3.1"]
@@ -32,7 +34,7 @@ strict = true
 python_version = "3.10"
 files = ["layout_tool"]
 [[tool.mypy.overrides]]
-module = ["maya.*","bpy","mathutils"]
+module = ["jsonschema", "pydantic_monty", "maya.*","bpy","mathutils"]
 ignore_missing_imports = true
 
 [tool.ruff]

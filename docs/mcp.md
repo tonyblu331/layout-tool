@@ -1,6 +1,6 @@
 # Layout Tool for agents
 
-Work in a checkout of the project with Python 3.10+. The optional MCP server speaks stdio. It accepts data only. It has no scene, file access tools, script evaluation or network listener.
+Work in a checkout of the project with Python 3.10+. The standard MCP server speaks stdio. For sandboxed batches see [Code Mode](code-mode.md). It accepts data only. It has no scene, file access tools, script evaluation or network listener.
 
 ## Install and verify
 
@@ -10,7 +10,7 @@ python -m venv .venv
 .venv/bin/python examples/mcp_demo.py
 ```
 
-On Windows use `.venv/Scripts/python.exe`. The demo starts the server, discovers seven tools, omits a mesh, checks the review response, restores the assignment and submits the same clip twice. The second result includes all matrices.
+On Windows use `.venv/Scripts/python.exe`. The demo starts the server, discovers seven tools, omits a mesh, checks the review response, restores the assignment and submits the same clip with explicit and cached inputs. It compares the summaries and requests full matrices separately.
 
 For Cursor or another client that accepts mcpServers, add this entry with the actual absolute path of your virtual environment. Keep existing servers.
 
@@ -62,20 +62,34 @@ Malformed calls are MCP tool errors. Review and blocked are valid tool results r
 
 ## Reproduce the context measurement
 
-Install tiktoken into the test environment and run both fixtures.
+Install tiktoken into the test environment and run all three fixtures.
 
 ```sh
 python -m pip install tiktoken
 python examples/mcp_demo.py
 python examples/mcp_demo.py examples/synth.json
+python examples/mcp_demo.py examples/motor.json
 ```
 
 | Clip | Explicit input | Cached input | Full result | Summary |
 | --- | ---: | ---: | ---: | ---: |
 | 35 frames | 279 | 75 | 9,543 | 70 |
 | 76 frames | 623 | 161 | 19,866 | 71 |
+| [Motor, 121 frames](../examples/motor.json) | 1,208 | 180 | 102,882 | 151 |
 
 Measured with o200k_base on sorted compact JSON after the server accepted a valid guide. The summary omits transforms and retains the frame interval, control extrema and rest status. Both calls evaluate all frames. These counts exclude the original guide submission, prompt, client formatting, protocol and tool catalog. The seven definitions measured 2,580 tokens separately with MCP SDK 1.29. Client billing and latency may differ.
+
+### When does caching pay off?
+
+The motor guide costs 1,044 input and 110 result tokens to register with `layout_rig`. The first clip can also register its own handle. The 85.1% measurement compares the two follow-up argument objects with the same keys. The demo asserts their summaries are equal. For a one-off request, send the explicit clip directly.
+
+| Motor requests, always returning summaries | Repeat explicit clips | Register once, then reuse |
+| --- | ---: | ---: |
+| One | 1,359 | 1,485 |
+| Two | 2,718 | 1,816 |
+| Five | 6,795 | 2,809 |
+
+The registration column is 1,154 + 331 per clip. Counts omit any retries. Saving result tokens by omitting matrices is separate from caching the input. If your host already filters data locally, the additional benefit can be small. Neither figure estimates a whole session's cost.
 
 ## Design references and scope
 

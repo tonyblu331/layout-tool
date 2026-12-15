@@ -87,11 +87,9 @@ feasible mesh paths. Dense cases may need cubic work. No rotation or multistage 
 ## Verification
 
 Run `python -m unittest -v` for geometry and simulated host checks.
-Before release in Maya, test a transformed group with offset pivots, negative-axis stack, a one-part sphere,
+In Maya, test a transformed group with offset pivots, negative-axis stack, a one-part sphere,
 a locked channel, a changed selection and undo/redo. Verify child offsets, world bounds and the undo queue.
 The UI and host behavior require real Maya validation.
-
-MIT. See LICENSE.
 
 Run these from the repository root in separate processes. The Blender test clears its temporary scene.
 

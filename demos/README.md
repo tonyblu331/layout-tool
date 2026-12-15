@@ -4,6 +4,33 @@
 
 The videos play without Blender. To edit a demo, download its scene and press Space in Blender. Tested with 4.3.2. The geometry, materials and animation are stored in each file.
 
+## Motor cutaway
+
+[Watch the reel](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/reel.mp4) · [Play the motor](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/motor.mp4) · [Edit the motor](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/scenes/motor.blend) · [Motion guide](../examples/motor.json)
+
+| Assembled | Wireframe | Exploded |
+| --- | --- | --- |
+| ![Assembled](stills/assembled.jpg) | ![Wireframe](stills/wire.jpg) | ![Exploded](stills/motor.jpg) |
+
+The 17 solids use one fixed control and nine slides. Five authored stacks separate the groups along signed world axes. The model opens over frames 1–55, holds through 67 and returns at 121. The reel changes shading and timing for presentation. The [reopened scene test](../docs/verification.md) checks the original keys. These offsets illustrate the assembly and may intersect during travel.
+
+### Rebuild the scene
+
+Download the [original BREP](https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V7_8_1/data/occ/Motor-c.brep) to the checkout root. With Python 3.12 and Blender 4.3.2, run the following in a fresh environment. Use an unused output folder.
+
+```sh
+python -m pip install ".[cad]"
+python examples/motor.py Motor-c.brep motor-output
+blender -b --factory-startup --python-exit-code 1 -P examples/blender_motor.py -- motor-output
+blender -b motor-output/motor.blend --disable-autoexec --python-exit-code 1 -P examples/blender_review.py -- motor-output/motor.json
+```
+
+The importer checks the file digest, tessellates each solid and scales the coordinates by 0.01. Edit the stack order and gaps in [motor.py](../examples/motor.py) to make a different illustration. The JSON fixture can run without CadQuery or Blender.
+
+### Motor source and license
+
+[Motor-c.brep](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_8_1/data/occ/Motor-c.brep) comes from Open CASCADE Technology V7_8_1. Copyright © Matra Datavision and Open CASCADE SAS. The motor geometry and its adapted mesh retain the upstream [LGPL 2.1](licenses/LICENSE_LGPL_21.txt) and [Open CASCADE exception](licenses/OCCT_LGPL_EXCEPTION.txt). The Blender adaptation adds tessellation, scale, materials, lighting and keyframed groups. The repository's MIT license covers the Layout Tool code.
+
 ## Pulse 08
 
 The left render simulates an omitted assignment. The right render shows the corrected guide at the same frame. Only the keyboard's owner changed. The validator flags unassigned parts and stops the preview. The deliberately broken render bypasses that guard for comparison.
@@ -42,4 +69,4 @@ In this synthetic 336-vertex sleeve, the center ring has equal weights on two bo
 
 ## What was checked
 
-For the three rigid demos, each Blender world matrix was compared against the calculated world delta multiplied by the original mesh matrix. All 1,010 comparisons passed at a tolerance of 0.00001. The largest absolute element difference was less than 0.0000005. These checks verify sampled motion. They cannot prove that an artist chose the right pivot or that meshes never intersect.
+For the synth, lamp and arcade demos, each Blender world matrix was compared against the calculated world delta multiplied by the original mesh matrix. All 1,010 comparisons passed at a tolerance of 0.00001. The largest absolute element difference was less than 0.0000005. These checks verify sampled motion. They cannot prove that an artist chose the right pivot or that meshes never intersect.

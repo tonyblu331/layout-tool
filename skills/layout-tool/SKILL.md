@@ -9,7 +9,9 @@ Use a read-only proposal first. Separate authored motion intent from geometry ev
 
 ## Choose a transport
 
-Use the matching layout_inspect, layout_plan, layout_sample, layout_rig, layout_clip, layout_reach or layout_skin MCP tool. Pass fields directly. Do not include op or version in MCP arguments. When MCP is unavailable, use an installed layout-tool or run python -m layout_tool from the project checkout. Inspect --schema, add version 1 and op without the layout_ prefix and pipe one JSON object through stdin. Read stdout even when a command exits nonzero. For setup and Blender capture see [the project guide](https://github.com/tonyblu331/layout-tool/blob/main/docs/agent.md).
+For Code Mode, call layout_search with an empty query to list operations or an exact name to load one schema. Use layout_execute with code and data. Call the same operations by short name inside the sandbox, for example `call("clip", data)["result"]["returns_to_rest"]`. Return small findings from the last expression. Inspect issues even if the value looks correct. The sandbox has no scene access.
+
+For the standard server use the matching layout_inspect, layout_plan, layout_sample, layout_rig, layout_clip, layout_reach or layout_skin MCP tool. Pass fields directly. Do not include op or version in MCP arguments. When MCP is unavailable, use an installed layout-tool or run python -m layout_tool from the project checkout. Inspect --schema, add version 1 and op without the layout_ prefix and pipe one JSON object through stdin. Read stdout even when a command exits nonzero. For setup and Blender capture see [the project guide](https://github.com/tonyblu331/layout-tool/blob/main/docs/agent.md).
 
 ## Keep the context small
 
@@ -30,5 +32,11 @@ For robot arms, organic limbs, constrained mechanisms or skinning, read [rigging
 3. For layout_clip supply parts, controls, keys and optional easing (smooth or linear). Each key has an increasing integer frame and a values map. Omitted values reset to zero at each key. Repeat held values explicitly. Limit each call to 240 inclusive frames and 2048 frame-control pairs. Split at shared keys and drop the duplicate sample.
 4. Apply each node's world delta once to each original member matrix using delta @ bind. Parent motion is included. Never accumulate frame deltas. Compare the start, extrema and end with evaluated transforms. Check returns_to_rest only for clips meant to start and finish at zero. Report any visual clashes separately.
 5. Create a separate host preview only when requested. For Blender use the capture and preview commands in the guide with the original digest and an unused output path. Reopen the copy and verify source integrity. The MCP process cannot edit a scene or render frames.
+
+## Verify the intended result
+
+Keep the original Unicode IDs even when translating explanations. Record units, basis and frame range. With local Python use layout_tool.gauge to test two world bind landmarks against a target separation projected along a world direction. Check the worst frame. For a level edge use two endpoints, world up and target zero. This tests one direction only. Check a second edge for full plane alignment.
+
+Use layout_tool.review_clip for independent world matrices captured from a reopened preview. Reject incomplete samples. Inspect worst_frames and repair the named part or owner. Keep a previous passing take until all checks pass. See [the verification guide](https://github.com/tonyblu331/layout-tool/blob/main/docs/verification.md) for the Blender command.
 
 Report tested frames, maximum matrix error if measured, assumptions and missing evidence. Distinguish calculated poses from rendered or reopened previews. A successful matrix check does not verify contact or deformation.

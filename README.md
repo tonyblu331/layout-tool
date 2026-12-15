@@ -1,36 +1,57 @@
 # Layout Tool
 
-Plan 3D layouts and test rigid animation rigs from Python, a terminal or an AI agent.
+Arrange 3D parts, rig rigid assemblies and catch motion errors before export. Use typed Python, JSON or an MCP client. The core runs without Blender or Maya.
 
-**The tray opens. The keyboard stays behind.** In this test we deliberately left one mesh out of the rig. Layout Tool named the missing mesh. Adding it to the tray control fixed the motion.
+[Watch the 14-second reel](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/reel.mp4) · [Editable scenes](demos/) · [Español](docs/es.md) · [日本語](docs/ja.md)
 
-[![The synthesizer unfolds and the keyboard follows the tray. Play the demo.](demos/stills/open.gif)](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/phone.mp4)
+| What you can check | Example result |
+| --- | --- |
+| [Agent input](docs/mcp.md#reproduce-the-context-measurement) | **85.1% fewer tokens** on a repeat motor request. Same keys and identical result, 1,208 → 180 input tokens. |
+| [Blender precision](docs/verification.md) | **2,057 motor transforms** checked after reopening. Largest absolute matrix entry difference was 3.03 × 10⁻⁷. |
+| [Rigging knowledge](docs/verification.md#test-the-motion-you-actually-want) | Check ownership, hierarchy, motion limits and the distance between two points. A rig can return to rest and still miss its target. |
 
-[Watch on mobile](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/phone.mp4) · [Full reel](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/layout-tool.mp4) · [Scenes and stills](demos/) · [MCP setup](docs/mcp.md) · [SKILL.md](skills/layout-tool/SKILL.md)
+<a href="https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/reel.mp4"><img alt="Assembled motor" src="demos/stills/assembled.jpg" width="33%"><img alt="Wireframe mid-motion" src="demos/stills/wire.jpg" width="33%"><img alt="Exploded view" src="demos/stills/motor.jpg" width="33%"></a>
 
-## What the agent gets
+The [motor](demos/#motor-cutaway) uses five stack directions and nine sliding controls. The artist decides what moves together. Layout Tool computes the offsets and samples all 121 frames. The exploded view illustrates grouping. It does not establish a safe removal path.
 
-You or the agent specify which parts move together, where they pivot and how far they can travel. Layout Tool checks the guide, calculates the poses and reports what needs attention. A separate Blender adapter can build an editable copy and compare the result against every sampled pose.
+## Give an agent a smaller job
 
-| During a revision | Sending the full rig | Reusing a validated rig |
-| --- | --- | --- |
-| Request | Repeat bounds and control definitions | Send a rig ID and new keys |
-| Response | Read every transform | Check the motion range and return to rest |
-| Input tokens | 623 | 161 |
-| Result tokens | 19,866 | 71 |
+1. Send part bounds and controls once. Resolve any unassigned mesh.
+2. Keep the returned `rig_id`. Send it with new keys to change the timing.
+3. Read the motion range and rest check. Keep matrices in the host until a frame needs inspection.
 
-Measured on the [76-frame synthesizer](examples/synth.json) with o200k_base. Counts cover compact JSON for a single follow-up call. The first guide, tool definitions and conversation are additional. [Reproduce the measurement](docs/mcp.md#reproduce-the-context-measurement).
+On the motor, requesting the summary instead of every transform reduced the **result** from 102,882 to 151 tokens. The summary omits matrices. Counts use compact JSON and exclude setup, tool definitions and conversation. [See setup costs and reproduce the run](docs/mcp.md#reproduce-the-context-measurement).
 
-## Try the agent workflow
+## Quick start
 
-From this checkout with Python 3.10 or later, run the following commands.
+From a checkout with Python 3.11+ and uv, start either server over stdio.
 
 ```sh
-python -m pip install ".[mcp]"
-python examples/mcp_demo.py examples/synth.json
+uvx --from ".[code]" layout-tool-code
 ```
 
-The demo starts a local MCP server, checks an incomplete guide, restores the omitted member and requests the clip twice. To start the server from your client, use `layout-tool-mcp`. The [setup guide](docs/mcp.md) includes Cursor and OpenCode configurations.
+[Code Mode](docs/code-mode.md) lets an agent discover one schema at a time and combine checks in a bounded Python sandbox. The [standard server](docs/mcp.md) exposes seven individual tools.
+
+```sh
+uvx --from ".[mcp]" layout-tool-mcp
+```
+
+To try the demos without configuring a client, run these commands in a virtual environment.
+
+```sh
+python -m pip install ".[code]"
+python examples/code_demo.py
+python examples/mcp_demo.py examples/motor.json
+python examples/level.py
+```
+
+[Install the agent skill](docs/code-mode.md#install-the-skill) · [Cursor and OpenCode setup](docs/mcp.md) · [Rigging checks](skills/layout-tool/references/rigging.md)
+
+## Catch a missing part
+
+The tray opens empty. The validator names the unassigned keyboard. Adding it to the tray control makes both meshes move together.
+
+[![The corrected synthesizer unfolds](demos/stills/open.gif)](demos/#pulse-08)
 
 ## Use Python without a host
 
@@ -75,8 +96,8 @@ Grid, radial, spherical and stack layouts use group bounds. Disassembly tests st
 ## Work with a host
 
 - [Agent workflow](docs/agent.md) covers read-only inspection, the proposal format, Blender capture and a separate preview file.
-- [Layout and Maya](docs/layout.md) covers placement, clearance, pairing and animation baking. Use the package alongside the original shelf import.
+- [Layout and Maya](docs/layout.md) covers placement, clearance, pairing and animation baking. Includes the Maya shelf entry point.
 - [CAD experiments](docs/cad.md) covers optional CadQuery and VTK analysis. Treat geometric matches as suggestions.
 - [Contributing](CONTRIBUTING.md) includes the headless checks. The [request schema](layout_tool/request.schema.json) ships in the wheel.
 
-MIT © Antonio Bonet. See [LICENSE](LICENSE).
+Code © Antonio Bonet, [MIT](LICENSE). The [Open CASCADE motor](demos/#motor-source-and-license) has separate terms.
