@@ -26,6 +26,9 @@ jobs:
       - run: blender -b --factory-startup --python-exit-code 1 -P headless.py
       - run: blender -b --factory-startup --python-exit-code 1 -P examples/blender_lamp.py -- --test-slide
       - run: blender -b --factory-startup --python-exit-code 1 -P examples/blender_skin.py
+      - run: python3 blender_addon/build.py
+      - run: blender -b demos/scenes/mixer.blend --disable-autoexec --python-exit-code 1 -P examples/blender_sidebar.py
+      - run: blender -b demos/scenes/motor.blend --disable-autoexec --python-exit-code 1 -P examples/blender_review.py -- examples/motor.json
   cad:
     runs-on: ubuntu-latest
     steps:

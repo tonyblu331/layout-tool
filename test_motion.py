@@ -14,6 +14,13 @@ CLIP = json.loads((ROOT / "examples/clip.json").read_text())
 
 
 class MotionTests(unittest.TestCase):
+    def test_hold_at_fractional_limit(self):
+        req = copy.deepcopy(CLIP)
+        req["controls"][-1]["limits"] = [0, 0.34]
+        req["keys"] = [{"frame": f, "values": {"tray": 0.34}} for f in (1, 8)]
+        rows = execute(req)["result"]["frames"]
+        self.assertTrue(all(row["values"]["tray"] == 0.34 for row in rows))
+
     def test_rest_hold_and_limits(self):
         src = copy.deepcopy(CLIP)
         rows = execute(src)["result"]

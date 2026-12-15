@@ -4,6 +4,14 @@
 
 The videos play without Blender. To edit a demo, download its scene and press Space in Blender. Tested with 4.3.2. The geometry, materials and animation are stored in each file.
 
+## Mixer
+
+[Watch manual placement and the Blender bake](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/mixer.mp4) · [Editable mixer](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/scenes/mixer.blend) · [Install and try it](../docs/blender.md)
+
+[![Five sets of detailed modules and wireframe proxies](stills/mixer.jpg)](../docs/blender.md)
+
+Four explicit translations and one calculated layout reach the same final positions. The Blender add-on also bakes the outward motion and its reverse. The test checks five objects across 81 frames. The separate grid example keeps five high/low pairs together for texture bake preparation.
+
 ## Motor cutaway
 
 [Watch the reel](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/reel.mp4) · [Play the motor](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/motor.mp4) · [Edit the motor](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/scenes/motor.blend) · [Motion guide](../examples/motor.json)
@@ -12,7 +20,9 @@ The videos play without Blender. To edit a demo, download its scene and press Sp
 | --- | --- | --- |
 | ![Assembled](stills/assembled.jpg) | ![Wireframe](stills/wire.jpg) | ![Exploded](stills/motor.jpg) |
 
-The 17 solids use one fixed control and nine slides. Five authored stacks separate the groups along signed world axes. The model opens over frames 1–55, holds through 67 and returns at 121. The reel changes shading and timing for presentation. The [reopened scene test](../docs/verification.md) checks the original keys. These offsets illustrate the assembly and may intersect during travel.
+The 17 solids form 13 rigid groups. A fixed core and 15 slide controls let some groups change direction. The base and fasteners clear first. The covers withdraw before the upper parts lift. The model opens over frames 1–55, holds through 67 and returns at 121. The reel changes shading and playback speed for presentation.
+
+The [reopened scene test](../docs/verification.md) checks transforms. A separate geometric check uses all 136 part pairs at 481 quarter-frame samples. The original CAD file contains two intersections at rest, m04/m13 and m07/m14. The new motion introduced no additional intersecting pair or increased overlap volume above the rest baseline at those samples. The earlier simultaneous animation introduced 16 new pairs at whole frames. The check uses source solids with sampled translations rounded to 0.0001 CAD units and a volume tolerance of 0.0001 cubic CAD units. It excludes render bevels and does not prove continuous clearance or physical disassembly.
 
 ### Rebuild the scene
 
@@ -23,6 +33,8 @@ python -m pip install ".[cad]"
 python examples/motor.py Motor-c.brep motor-output
 blender -b --factory-startup --python-exit-code 1 -P examples/blender_motor.py -- motor-output
 blender -b motor-output/motor.blend --disable-autoexec --python-exit-code 1 -P examples/blender_review.py -- motor-output/motor.json
+blender -b motor-output/motor.blend --disable-autoexec --python-exit-code 1 -P examples/motor_capture.py -- motor-output/poses.json
+python examples/motor_clearance.py Motor-c.brep motor-output/poses.json
 ```
 
 The importer checks the file digest, tessellates each solid and scales the coordinates by 0.01. Edit the stack order and gaps in [motor.py](../examples/motor.py) to make a different illustration. The JSON fixture can run without CadQuery or Blender.

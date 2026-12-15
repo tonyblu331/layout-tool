@@ -54,6 +54,6 @@ Always inspect `issues` for review or blocked states. A false return-to-rest val
 
 ## Costs and limits
 
-With MCP SDK 1.29.0 and o200k_base, the two tool definitions used **204 tokens** versus **2,580** for the seven standard tools. Fetching the rig schema added 539 result tokens. The example batch used 1,441 input and 18 result tokens. Discovery and code have a cost. Prefer a standard call for one simple check. Install tiktoken to reproduce the counts.
+With MCP SDK 1.29.0 and o200k_base, the two tool definitions used **204 tokens** versus **2,580** for the seven standard tools. Fetching the rig schema added 539 result tokens. The example batch used 3,225 input and 18 result tokens. Discovery and code have a cost. Prefer a standard call for one simple check. Install tiktoken to reproduce the counts.
 
 The sandbox receives JSON and a single callback to validated numeric operations. It has no host file mounts, scene API or network callbacks. Limits include 8,192 code characters, 12 operation calls, a 32 MB interpreter budget, a three-second interpreter budget and a 16,384-character serialized result limit. These are interpreter limits. System-wide CPU and memory use can differ. Large exports belong in the local CLI. Keep the server on local stdio.

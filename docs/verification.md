@@ -39,7 +39,7 @@ blender -b demos/scenes/synth.blend --disable-autoexec --python-exit-code 1 -P e
 
 | Blender 4.3.2 | Parts × frames | Checks | Largest absolute entry error |
 | --- | ---: | ---: | ---: |
-| Motor | 17 × 121 | 2,057 | 3.03 × 10⁻⁷ |
+| Motor | 17 × 121 | 2,057 | 5.71 × 10⁻⁷ |
 | Synth | 6 × 76 | 456 | 2.93 × 10⁻⁷ |
 
 Each check compares all 16 entries of the evaluated world matrix against `world_delta @ bind`. Tolerance is 0.00001 per entry. A translation entry has scene units. Rotation entries are dimensionless. These are numerical agreement tests, with no claim about physical fit, clearance, vertex deformation or subframe motion.

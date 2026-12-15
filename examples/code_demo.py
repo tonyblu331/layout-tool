@@ -20,7 +20,7 @@ async def run():
     raw = json.loads(Path(__file__).with_name("motor.json").read_bytes())
     data = {
         "guide": {k: raw[k] for k in ("parts", "controls")},
-        "takes": [raw["keys"], raw["keys"][:-1]],
+        "takes": [raw["keys"], [key for key in raw["keys"] if key["frame"] <= 67]],
     }
     params = StdioServerParameters(
         command=sys.executable, args=["-m", "layout_tool.code_mode"]

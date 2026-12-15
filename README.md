@@ -2,17 +2,25 @@
 
 Arrange 3D parts, rig rigid assemblies and catch motion errors before export. Use typed Python, JSON or an MCP client. The core runs without Blender or Maya.
 
-[Watch the 14-second reel](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/reel.mp4) · [Editable scenes](demos/) · [Español](docs/es.md) · [日本語](docs/ja.md)
+[Blender add-on](docs/blender.md) · [Manual vs automatic](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/mixer.mp4) · [Watch the 14-second reel](https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/reel.mp4) · [Editable scenes](demos/) · [Español](docs/es.md) · [日本語](docs/ja.md)
 
 | What you can check | Example result |
 | --- | --- |
-| [Agent input](docs/mcp.md#reproduce-the-context-measurement) | **85.1% fewer tokens** on a repeat motor request. Same keys and identical result, 1,208 → 180 input tokens. |
-| [Blender precision](docs/verification.md) | **2,057 motor transforms** checked after reopening. Largest absolute matrix entry difference was 3.03 × 10⁻⁷. |
+| [Agent input](docs/mcp.md#reproduce-the-context-measurement) | **50.2% fewer tokens** on a repeat motor request. Same keys and identical result, 2,424 → 1,207 input tokens. |
+| [Blender precision](docs/verification.md) | **2,057 motor transforms** checked after reopening. Largest absolute matrix entry difference was 5.71 × 10⁻⁷. |
 | [Rigging knowledge](docs/verification.md#test-the-motion-you-actually-want) | Check ownership, hierarchy, motion limits and the distance between two points. A rig can return to rest and still miss its target. |
 
 <a href="https://raw.githubusercontent.com/tonyblu331/layout-tool/main/demos/video/reel.mp4"><img alt="Assembled motor" src="demos/stills/assembled.jpg" width="33%"><img alt="Wireframe mid-motion" src="demos/stills/wire.jpg" width="33%"><img alt="Exploded view" src="demos/stills/motor.jpg" width="33%"></a>
 
-The [motor](demos/#motor-cutaway) uses five stack directions and nine sliding controls. The artist decides what moves together. Layout Tool computes the offsets and samples all 121 frames. The exploded view illustrates grouping. It does not establish a safe removal path.
+The [motor](demos/#motor-cutaway) uses 13 rigid groups. Authored waypoints clear the housings before the axial stack lifts. A separate CAD test found no new or increased overlap at 481 sampled poses. [Read the measurement limits](demos/#motor-cutaway).
+
+## Work directly in Blender
+
+Select the meshes and make the fixed part active. Open **Layout Tool**, choose **Disassemble** and preview the offsets. Place the result in a new scene or bake an editable round trip. No agent or server is required.
+
+[![Five aligned high and low detail pairs](demos/stills/mixer.jpg)](docs/blender.md)
+
+[Install the sidebar](docs/blender.md) · [Compare manual offsets with the bake](demos/#mixer) · [Use Maya](docs/layout.md)
 
 ## Give an agent a smaller job
 
@@ -20,7 +28,7 @@ The [motor](demos/#motor-cutaway) uses five stack directions and nine sliding co
 2. Keep the returned `rig_id`. Send it with new keys to change the timing.
 3. Read the motion range and rest check. Keep matrices in the host until a frame needs inspection.
 
-On the motor, requesting the summary instead of every transform reduced the **result** from 102,882 to 151 tokens. The summary omits matrices. Counts use compact JSON and exclude setup, tool definitions and conversation. [See setup costs and reproduce the run](docs/mcp.md#reproduce-the-context-measurement).
+On the motor, requesting the summary instead of every transform reduced the **result** from 157,112 to 231 tokens. The summary omits matrices. Counts use compact JSON and exclude setup, tool definitions and conversation. [See setup costs and reproduce the run](docs/mcp.md#reproduce-the-context-measurement).
 
 ## Quick start
 

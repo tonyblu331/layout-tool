@@ -24,52 +24,70 @@ def geometry(source: Path):
 
 
 def guide(parts: dict[str, list[float]]) -> dict:
-    # The order is a visual choice for this cutaway. Each lane keeps its anchor.
+    # Four axial pieces clear the spindle in order. Give the first a smaller gap.
+    axial = ["m16", "m09", "m00", "m10", "m06", "m03"]
+    first = plan({k: parts[k] for k in axial[:2]}, "stack", axis="Z", gap=0.081)
+    lower = first["moves"][1]["delta"][2]
+    stack = plan(
+        {k: parts[k] for k in axial[1:]},
+        "stack",
+        axis="Z",
+        gap=0.17,
+        groups=[["m00", "m10"]],
+    )
+    travel = {
+        m["name"]: round(100 * (lower + m["delta"][2]), 5) for m in stack["moves"]
+    }
+    # Ordered waypoints for the cutaway. Distances in original CAD units.
     lanes = [
-        ("-X", 0.24, [2, 8, 1]),
-        ("X", 0.32, [13, (14, 5, 7)]),
-        ("Z", 0.18, [16, 9, (0, 10), 6, 3]),
-        ("-Z", 0.32, [13, 4]),
-        ("Y", 1.12, [13, (11, 12, 15)]),
+        ([4], [("z", -96, 1, 15)]),
+        ([5], [("z", 76, 1, 8), ("x", 219, 8, 15)]),
+        ([13], [("y", -213, 8, 22)]),
+        ([7], [("x", -100, 1, 8)]),
+        ([14], [("y", -160, 22, 38), ("z", 110, 22, 38)]),
+        ([1], [("y", -68, 22, 33), ("x", -316, 33, 51)]),
+        ([11, 12, 15], [("z", -71, 22, 33)]),
+        ([2, 8], [("x", -111, 38, 51)]),
+        ([3], [("z", travel["m03"], 33, 55)]),
+        ([6], [("z", travel["m06"], 33, 55)]),
+        ([0, 10], [("z", travel["m00"], 33, 55)]),
+        ([9], [("z", travel["m09"], 33, 55)]),
     ]
-    controls = [
-        dict(id="base", kind="fixed", members=["m02", "m13", "m16"], pivot=[0, 0, 0])
-    ]
-    values = {}
-    for axis, gap, items in lanes:
-        groups = [
-            [f"m{i:02}" for i in (unit if isinstance(unit, tuple) else [unit])]
-            for unit in items
-        ]
-        boxes = {k: parts[k] for group in groups for k in group}
-        result = plan(
-            boxes, "stack", axis=axis, gap=gap, groups=[g for g in groups if len(g) > 1]
-        )
-        moves = {m["name"]: m["delta"] for m in result["moves"]}
-        for members in groups[1:]:
-            key = members[0]
-            delta = moves[key]
-            length = round(max(map(abs, delta)), 6)
-            values["slide" + key[1:]] = length
-            pivot = [
-                round((a + b) / 2, 6) for a, b in zip(parts[key][:3], parts[key][3:])
-            ]
-            controls.append(
-                dict(
-                    id="slide" + key[1:],
-                    kind="slide",
-                    members=members,
-                    pivot=pivot,
-                    axis=[round(x / length) for x in delta],
-                    limits=[0, length],
-                )
+    controls = [dict(id="core", kind="fixed", pivot=[0, 0, 0], members=["m16"])]
+    events = {}
+    for group, paths in lanes:
+        parent = None
+        for i, (axis, d, lo, hi) in enumerate(paths):
+            vec = [0, 0, 0]
+            vec["xyz".index(axis)] = 1 if d > 0 else -1
+            key = f"c{group[0]}{axis}"
+            node = dict(
+                id=key,
+                kind="slide",
+                pivot=[0, 0, 0],
+                axis=vec,
+                limits=[0, abs(d) / 100],
+                members=[f"m{m:02d}" for m in group] if i == len(paths) - 1 else [],
             )
-    keys = [
-        dict(frame=1, values={}),
-        dict(frame=55, values=values),
-        dict(frame=67, values=values),
-        dict(frame=121, values={}),
-    ]
+            if parent:
+                node["parent"] = parent
+            parent = key
+            controls.append(node)
+            events[key] = (lo, hi, abs(d) / 100)
+    frames = sorted({1, 55} | {f for lo, hi, d in events.values() for f in (lo, hi)})
+    fmax = 121
+
+    keys = []
+    for f in frames:
+        values = {
+            k: round(d * min(1, (f - a) / (b - a)), 6)
+            for k, (a, b, d) in events.items()
+            if f > a
+        }
+        keys.append(dict(frame=f, values=values))
+    keys.extend(
+        [dict(frame=fmax + 1 - e["frame"], values=e["values"]) for e in keys[::-1]]
+    )
     return dict(
         version=1,
         op="clip",

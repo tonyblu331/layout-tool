@@ -126,14 +126,38 @@ for pos, power, sz, col in [
 bpy.ops.object.camera_add()
 cam = s.camera = bpy.context.object
 cam.data.type = "ORTHO"
-for f in range(1, 122):
+
+
+# Fit the projected assembly at every frame, then ease the framing over nearby frames.
+def frame_bounds(f):
     s.frame_set(f)
     t = min(1, (min(f, 122 - f) - 1) / 54)
     t = t * t * (3 - 2 * t)
-    focus = Vector((-0.48 - 0.24 * t, 0, 0.1 + 0.67 * t))
-    cam.location = focus + Vector((-0.51 + 0.09 * t, 1, 0.37)) * 8
-    point(cam, focus)
-    cam.data.ortho_scale = 2.72 + 2.74 * t
+    eye = Vector((0.42 + 0.25 * t, 1, 0.38)).normalized()
+    orientation = eye.to_track_quat("Z", "Y")
+    inverse = orientation.inverted()
+    pts = [
+        inverse @ (o.matrix_world @ Vector(v))
+        for o in copies.values()
+        for v in o.bound_box
+    ]
+    x, y, _ = zip(*pts)
+    center = Vector(((min(x) + max(x)) / 2, (min(y) + max(y)) / 2, 0))
+    size = max(max(x) - min(x), max(y) - min(y))
+    return eye, orientation, center, size
+
+
+framing = [frame_bounds(f) for f in range(1, 122)]
+for i, (eye, orientation, center, size) in enumerate(framing):
+    f = i + 1
+    local = [framing[min(max(i + k, 0), 120)] for k in range(-8, 9)]
+    focus = sum((r[2] for r in local), Vector()) / len(local)
+    smoothed = sum(r[3] for r in local) / len(local)
+    cam.location = orientation @ focus + eye * 10
+    cam.rotation_euler = orientation.to_euler()
+    cam.data.ortho_scale = max(
+        smoothed * 1.18, (size + 2 * (focus - center).length) * 1.09
+    )
     for prop in ("location", "rotation_euler"):
         cam.keyframe_insert(data_path=prop, frame=f)
     cam.data.keyframe_insert(data_path="ortho_scale", frame=f)

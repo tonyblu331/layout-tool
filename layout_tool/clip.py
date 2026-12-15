@@ -67,11 +67,13 @@ def clip(
             t = (f - a) / (b - a)
             if easing == "smooth":
                 t = t * t * (3 - 2 * t)
-            values = {
-                name: (1 - t) * left["values"].get(name, 0.0)
-                + t * right["values"].get(name, 0.0)
-                for name in names
-            }
+            values = {}
+            for name in names:
+                x = left["values"].get(name, 0.0)
+                y = right["values"].get(name, 0.0)
+                # A weighted sum at a held limit can round one ulp past it.
+                value = (1 - t) * x + t * y
+                values[name] = max(min(x, y), min(max(x, y), value))
             pose = rig(parts, controls, values)
             frames.append(
                 Frame(

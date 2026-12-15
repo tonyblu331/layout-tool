@@ -75,21 +75,21 @@ python examples/mcp_demo.py examples/motor.json
 | --- | ---: | ---: | ---: | ---: |
 | 35 frames | 279 | 75 | 9,543 | 70 |
 | 76 frames | 623 | 161 | 19,866 | 71 |
-| [Motor, 121 frames](../examples/motor.json) | 1,208 | 180 | 102,882 | 151 |
+| [Motor, 121 frames](../examples/motor.json) | 2,424 | 1,207 | 157,112 | 231 |
 
 Measured with o200k_base on sorted compact JSON after the server accepted a valid guide. The summary omits transforms and retains the frame interval, control extrema and rest status. Both calls evaluate all frames. These counts exclude the original guide submission, prompt, client formatting, protocol and tool catalog. The seven definitions measured 2,580 tokens separately with MCP SDK 1.29. Client billing and latency may differ.
 
 ### When does caching pay off?
 
-The motor guide costs 1,044 input and 110 result tokens to register with `layout_rig`. The first clip can also register its own handle. The 85.1% measurement compares the two follow-up argument objects with the same keys. The demo asserts their summaries are equal. For a one-off request, send the explicit clip directly.
+The motor guide costs 1,234 input and 168 result tokens to register with `layout_rig`. The first clip can also register its own handle. The 50.2% measurement compares the two follow-up argument objects with the same keys. The demo asserts their summaries are equal. For a one-off request, send the explicit clip directly.
 
 | Motor requests, always returning summaries | Repeat explicit clips | Register once, then reuse |
 | --- | ---: | ---: |
-| One | 1,359 | 1,485 |
-| Two | 2,718 | 1,816 |
-| Five | 6,795 | 2,809 |
+| One | 2,655 | 2,840 |
+| Two | 5,310 | 4,278 |
+| Five | 13,275 | 8,592 |
 
-The registration column is 1,154 + 331 per clip. Counts omit any retries. Saving result tokens by omitting matrices is separate from caching the input. If your host already filters data locally, the additional benefit can be small. Neither figure estimates a whole session's cost.
+The registration column is 1,402 + 1,438 per clip. Counts omit any retries. Saving result tokens by omitting matrices is separate from caching the input. If your host already filters data locally, the additional benefit can be small. Neither figure estimates a whole session's cost.
 
 ## Design references and scope
 

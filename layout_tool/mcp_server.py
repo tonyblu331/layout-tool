@@ -104,7 +104,7 @@ async def serve(
     handler = dispatch or Session().dispatch
     server: Server[Any, Any] = Server(
         "layout-tool",
-        version="0.3.0",
+        version="0.3.1",
         instructions="Read-only. Inspect ordered world bounds, then rig and reuse rig_id. A summary verifies numeric constraints only.",
     )
 
